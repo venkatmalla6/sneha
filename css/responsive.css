@@ -1,0 +1,204 @@
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE.CSS — Mobile-First Responsive Design
+   ═══════════════════════════════════════════════════════ */
+
+/* ── TABLET (≤ 1024px) ────────────────────────────────── */
+@media (max-width: 1024px) {
+  /* Timeline */
+  .timeline-container::before { left: 24px; }
+  .timeline-item { width: 90%; margin-left: 50px !important; }
+  .timeline-item.left, .timeline-item.right {
+    transform: translateX(0) translateY(30px);
+    margin-right: 0;
+  }
+  .timeline-item.visible { transform: translateX(0) translateY(0); }
+  .timeline-item.left .timeline-dot,
+  .timeline-item.right .timeline-dot {
+    left: -46px; right: auto;
+  }
+
+  /* Final section */
+  .final-content { gap: 2.5rem; }
+  .final-text { text-align: center; }
+}
+
+/* ── MOBILE (≤ 768px) ─────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Body */
+  body { cursor: auto; }
+  .cursor-heart { display: none; }
+  #cursor-trail-container { display: none; }
+
+  /* Sections */
+  .section { padding: 4rem 1.25rem; }
+  .section-header { margin-bottom: 2.5rem; }
+
+  /* Hero */
+  #hero { padding: 2rem 1.25rem; }
+  .hero-title {
+    font-size: clamp(2.5rem, 12vw, 4.5rem);
+  }
+  .scroll-indicator { display: none; }
+
+  /* Gallery */
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  .gallery-card { aspect-ratio: 3/4; }
+
+  /* Lightbox */
+  #lightbox-prev { left: 0.5rem; }
+  #lightbox-next { right: 0.5rem; }
+  #lightbox-img { max-height: 70vh; }
+
+  /* Timeline */
+  .timeline-container::before { left: 16px; }
+  .timeline-item {
+    width: calc(100% - 36px);
+    margin-left: 36px !important;
+  }
+  .timeline-item.left .timeline-dot,
+  .timeline-item.right .timeline-dot {
+    left: -32px; width: 12px; height: 12px;
+  }
+  .timeline-card img { height: 120px; }
+
+  /* Scrapbook */
+  .scrapbook-container {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Letter */
+  .letter-paper { padding: 1.75rem; }
+  .envelope { width: 260px; height: 180px; }
+
+  /* Reasons */
+  .reasons-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  /* Gift */
+  .gift-box { width: 120px; }
+  .gift-lid { width: 140px; }
+  .gift-base { width: 120px; height: 100px; }
+
+  /* Cake */
+  .cake-top-tier    { width: 140px; height: 50px; }
+  .cake-middle-tier { width: 190px; height: 55px; }
+  .cake-bottom-tier { width: 240px; height: 65px; }
+  .cake-plate       { width: 270px; }
+
+  /* Balloons */
+  .balloons-container { height: 400px; }
+  .balloon { width: 55px; height: 72px; font-size: 1.2rem; }
+
+  /* Music Player */
+  #music-player { bottom: 1rem; left: 1rem; min-width: 220px; }
+  #back-to-top  { bottom: 1rem; right: 1rem; }
+
+  /* Final */
+  .final-content { flex-direction: column; gap: 2rem; padding: 3rem 1.25rem; }
+  .final-photo-frame { width: 220px; height: 280px; }
+  .final-text { text-align: center; }
+  .final-buttons { justify-content: center; }
+
+  /* Compliment */
+  .compliment-display { padding: 2rem 1.5rem; min-height: 160px; }
+
+  /* Wishes */
+  .wishes-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  /* Memory jar */
+  .jar-body { width: 110px; height: 150px; }
+  .jar-lid  { width: 84px; }
+}
+
+/* ── SMALL MOBILE (≤ 480px) ───────────────────────────── */
+@media (max-width: 480px) {
+  .hero-title { font-size: clamp(2rem, 14vw, 3.5rem); }
+  .section-title { font-size: clamp(1.6rem, 7vw, 2.5rem); }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .scrapbook-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reasons-grid { grid-template-columns: 1fr; }
+  .wishes-grid  { grid-template-columns: 1fr; }
+
+  #music-player { min-width: 200px; }
+
+  .balloon-popup-content { padding: 2rem 1.25rem; }
+  #balloon-message { font-size: 1.2rem; }
+
+  .letter-paper { padding: 1.25rem; }
+  .letter-greeting { font-size: 1.4rem; }
+
+  /* Gift box mobile */
+  .gift-lid  { width: 115px; height: 38px; }
+  .gift-base { width: 100px; height: 85px; }
+
+  /* Cake mobile */
+  .cake-top-tier    { width: 115px; height: 44px; }
+  .cake-middle-tier { width: 155px; height: 50px; }
+  .cake-bottom-tier { width: 195px; height: 55px; }
+  .cake-plate       { width: 220px; }
+
+  .candle-body  { width: 8px; height: 26px; }
+  .candle-flame { width: 8px; height: 12px; }
+}
+
+/* ── TOUCH DEVICES ────────────────────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  /* Make touch targets larger */
+  #lightbox-close,
+  #lightbox-prev,
+  #lightbox-next {
+    width: 52px; height: 52px; font-size: 1.2rem;
+  }
+  .music-controls button {
+    width: 44px; height: 44px; font-size: 1.2rem;
+  }
+  .balloon:hover { transform: none; }
+  .gallery-card:hover { transform: none; }
+  .gallery-card:hover img { transform: none; }
+}
+
+/* ── PREFERS REDUCED MOTION ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #loading-stars, .petal, .firefly, .butterfly { display: none; }
+}
+
+/* ── LANDSCAPE MOBILE ─────────────────────────────────── */
+@media (max-width: 768px) and (orientation: landscape) {
+  #hero { min-height: auto; padding: 4rem 2rem; }
+  .section { min-height: auto; }
+  .hero-title { font-size: clamp(2rem, 8vw, 3rem); }
+  .cake-scene { transform: scale(0.8); }
+}
+
+/* ── LARGE SCREENS ────────────────────────────────────── */
+@media (min-width: 1400px) {
+  .gallery-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .reasons-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .wishes-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

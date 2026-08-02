@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A premium 21st birthday experience crafted with love — celebrating the most amazing best friend." />
+  <title>Happy 21st Birthday ✨ | Sneha</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Local CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE TRANSITION OVERLAY
+════════════════════════════════════════════ -->
+<div id="page-transition" class="page-transition">
+  <div class="transition-content">
+    <i class="fas fa-heart glowing-heart-icon"></i>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CURSOR EFFECTS
+════════════════════════════════════════════ -->
+<div id="cursor-heart" class="cursor-heart"><i class="fas fa-heart"></i></div>
+<div id="cursor-trail-container"></div>
+
+<!-- ══════════════════════════════════════════
+     SCROLL PROGRESS BAR
+════════════════════════════════════════════ -->
+<div id="scroll-progress-bar"></div>
+
+<!-- ══════════════════════════════════════════
+     BACK TO TOP
+════════════════════════════════════════════ -->
+<button id="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- ══════════════════════════════════════════
+  1. LOADING SCREEN
+════════════════════════════════════════════ -->
+<section id="loading-screen">
+  <canvas id="loading-stars"></canvas>
+  <div class="loading-particles-container" id="loading-particles"></div>
+  <div class="loading-content">
+    <div class="loading-glow-ring"></div>
+    <h1 class="loading-title">✨ Sneha ✨</h1>
+    <p class="loading-subtitle">Something magical awaits you…</p>
+    <div class="loading-bar-wrapper">
+      <div class="loading-bar" id="loading-bar"></div>
+    </div>
+    <p class="loading-percent" id="loading-percent">0%</p>
+    <button id="enter-btn" class="btn-primary hidden" aria-label="Open your surprise">
+      <span class="btn-text">Open Your Surprise 🎁</span>
+      <span class="btn-glow"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  BALLOON INTRO SEQUENCE
+════════════════════════════════════════════ -->
+<div id="balloon-intro" class="hidden">
+  <div id="balloon-release-container" style="position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden;"></div>
+  <canvas id="bi-stars-canvas"></canvas>
+  <div class="bi-header" id="bi-header">
+    <p class="bi-tagline">✨ She's turning 21 ✨</p>
+    <h2 class="bi-title">Pop every balloon to reveal a memory!</h2>
+  </div>
+  <div class="bi-scene" id="bi-scene">
+    <!-- Balloon rendered here by JS -->
+  </div>
+  <div class="bi-photo-overlay" id="bi-photo-overlay">
+    <div class="bi-photo-card" id="bi-photo-card">
+      <div class="bi-photo-frame">
+        <img id="bi-photo-img" src="" alt="Memory" />
+        <div class="bi-photo-glow"></div>
+      </div>
+      <p class="bi-photo-caption" id="bi-photo-caption"></p>
+      <button class="bi-next-btn" id="bi-next-btn">
+        <span id="bi-next-label">Next Balloon 🎈</span>
+      </button>
+    </div>
+  </div>
+  <div class="bi-progress-bar">
+    <div class="bi-progress-fill" id="bi-progress-fill"></div>
+  </div>
+  <div class="bi-counter" id="bi-counter">1 / 21</div>
+  <div class="bi-confetti" id="bi-confetti"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  FLOATING MUSIC PLAYER
+════════════════════════════════════════════ -->
+<div id="music-player" class="hidden">
+  <div class="music-album" id="music-album">
+    <img src="assets/photos/photo1.jpg" alt="Album art" id="album-art" />
+  </div>
+  <div class="music-info">
+    <p class="music-title">Birthday Song 🎵</p>
+    <p class="music-artist">For Sneha ♡</p>
+  </div>
+  <div class="music-controls">
+    <button id="music-prev" aria-label="Previous"><i class="fas fa-backward-step"></i></button>
+    <button id="music-play" aria-label="Play/Pause"><i class="fas fa-play"></i></button>
+    <button id="music-next" aria-label="Next"><i class="fas fa-forward-step"></i></button>
+  </div>
+  <div class="music-progress-wrapper">
+    <div class="music-progress-bar"><div class="music-progress-fill" id="music-progress"></div></div>
+  </div>
+  <button id="music-toggle" aria-label="Toggle music player"><i class="fas fa-music"></i></button>
+</div>
+
+<!-- ══════════════════════════════════════════
+  2. HERO SECTION
+════════════════════════════════════════════ -->
+<section id="hero" class="section">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-photo-bg" id="hero-photo-bg"></div>
+  <div class="aurora-container">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge reveal-fade">✨ A Day as Magical as You ✨</div>
+    <h1 class="hero-title reveal-up">
+      <span class="hero-line-1">Happy</span>
+      <span class="hero-line-2 gradient-text">21<sup>st</sup> Birthday</span>
+    </h1>
+    <p class="hero-subtitle reveal-fade" id="typewriter-text"></p>
+    <div class="hero-divider reveal-fade"><span></span><i class="fas fa-heart"></i><span></span></div>
+    <a href="#dashboard" class="btn-primary reveal-fade" id="btn-start-journey">
+      <span class="btn-text">Open Your Surprises ✨</span>
+      <span class="btn-glow"></span>
+    </a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  2.5 SURPRISE DASHBOARD
+════════════════════════════════════════════ -->
+<section id="dashboard" class="section">
+  <div class="section-header">
+    <p class="section-label">Your Menu of Joy</p>
+    <h2 class="section-title gradient-text">Pick a Surprise</h2>
+    <p class="section-desc">Click any card below to unveil a magical moment.</p>
+  </div>
+  <div class="dashboard-grid">
+    <div class="dashboard-card" data-target="gallery">
+      <i class="fas fa-images card-icon"></i>
+      <h3>Our Memories</h3>
+      <p>A gallery of our best moments</p>
+    </div>
+
+    <div class="dashboard-card" data-target="scrapbook">
+      <i class="fas fa-book-open card-icon"></i>
+      <h3>Memory Scrapbook</h3>
+      <p>Cherished, unfiltered moments</p>
+    </div>
+    <div class="dashboard-card" data-target="letter-section">
+      <i class="fas fa-envelope-open-text card-icon"></i>
+      <h3>A Special Letter</h3>
+      <p>Straight from my heart</p>
+    </div>
+    <div class="dashboard-card" data-target="reasons">
+      <i class="fas fa-list-check card-icon"></i>
+      <h3>21 Reasons</h3>
+      <p>Why you are incredibly amazing</p>
+    </div>
+    <div class="dashboard-card" data-target="compliments">
+      <i class="fas fa-face-smile-beam card-icon"></i>
+      <h3>Compliment Generator</h3>
+      <p>A machine designed to make you smile</p>
+    </div>
+    <div class="dashboard-card" data-target="gift-section">
+      <i class="fas fa-gift card-icon"></i>
+      <h3>Your Gift Box</h3>
+      <p>Unwrap a digital surprise</p>
+    </div>
+    <div class="dashboard-card" data-target="cake-section">
+      <i class="fas fa-cake-candles card-icon"></i>
+      <h3>Birthday Cake</h3>
+      <p>Blow out the candles!</p>
+    </div>
+    <div class="dashboard-card" data-target="balloons-section">
+      <i class="fas fa-balloon card-icon"></i>
+      <h3>Pop & Discover</h3>
+      <p>Hidden surprises in every balloon</p>
+    </div>
+    <div class="dashboard-card" data-target="memory-jar-section">
+      <i class="fas fa-jar card-icon"></i>
+      <h3>Memory Jar</h3>
+      <p>50 little notes of love</p>
+    </div>
+    <div class="dashboard-card" data-target="fireworks-section">
+      <i class="fas fa-fire-burst card-icon"></i>
+      <h3>Celebrate!</h3>
+      <p>A private fireworks show</p>
+    </div>
+    <div class="dashboard-card" data-target="constellation-section">
+      <i class="fas fa-star card-icon"></i>
+      <h3>Your Constellation</h3>
+      <p>Written in the stars</p>
+    </div>
+    <div class="dashboard-card" data-target="wishes-section">
+      <i class="fas fa-wand-magic-sparkles card-icon"></i>
+      <h3>21 Wishes</h3>
+      <p>For your beautiful future</p>
+    </div>
+    <div class="dashboard-card" data-target="scratch-section">
+      <i class="fas fa-ticket card-icon"></i>
+      <h3>Secret Gift</h3>
+      <p>Scratch to reveal</p>
+    </div>
+    <div class="dashboard-card" data-target="final-section">
+      <i class="fas fa-heart card-icon"></i>
+      <h3>Forever & Always</h3>
+      <p>The grand finale</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  3. FLOATING PHOTO GALLERY
+════════════════════════════════════════════ -->
+<section id="gallery" class="section">
+  <div class="section-header">
+    <p class="section-label">Our Beautiful Memories</p>
+    <h2 class="section-title gradient-text">Every Moment, Captured</h2>
+    <p class="section-desc">Each photo tells a story of laughter, love, and unforgettable times together.</p>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="lightbox-close" aria-label="Close lightbox"><i class="fas fa-xmark"></i></button>
+    <button id="lightbox-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+    <button id="lightbox-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+    <div class="lightbox-image-wrapper">
+      <img id="lightbox-img" src="" alt="Memory" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  4. STORY TIMELINE
+════════════════════════════════════════════ -->
+<section id="timeline" class="section">
+  <div class="section-header">
+    <p class="section-label">Our Journey</p>
+    <h2 class="section-title gradient-text">The Story So Far</h2>
+  </div>
+  <div class="timeline-container" id="timeline-container"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  5. MEMORY SCRAPBOOK
+════════════════════════════════════════════ -->
+<section id="scrapbook" class="section">
+  <div class="section-header">
+    <p class="section-label">Cherished Moments</p>
+    <h2 class="section-title gradient-text">Memory Scrapbook</h2>
+  </div>
+  <div class="scrapbook-container" id="scrapbook-container"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  6. DIGITAL LETTER
+════════════════════════════════════════════ -->
+<section id="letter-section" class="section">
+  <div class="section-header">
+    <p class="section-label">From the Heart</p>
+    <h2 class="section-title gradient-text">A Letter For You</h2>
+  </div>
+  <div class="envelope-wrapper">
+    <div class="envelope" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body">
+        <div class="envelope-heart"><i class="fas fa-heart"></i></div>
+        <p class="envelope-hint">Click to open ✉️</p>
+      </div>
+    </div>
+    <div class="letter-paper" id="letter-paper">
+      <div class="letter-content">
+        <p class="letter-date">August 2, 2026</p>
+        <h3 class="letter-greeting">Dear Sneha,</h3>
+        <div class="letter-body" id="letter-body"></div>
+        <p class="letter-signature">With all my love,<br/><span class="signature-name">Your Best Friend ♡</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  7. 21 REASONS YOU'RE AMAZING
+════════════════════════════════════════════ -->
+<section id="reasons" class="section">
+  <div class="section-header">
+    <p class="section-label">Why You're Special</p>
+    <h2 class="section-title gradient-text">21 Reasons You're Amazing</h2>
+    <p class="section-desc">Because 21 words will never be enough, but here's a start…</p>
+  </div>
+  <div class="reasons-grid" id="reasons-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  8. COMPLIMENT GENERATOR
+════════════════════════════════════════════ -->
+<section id="compliments" class="section">
+  <div class="section-header">
+    <p class="section-label">You Deserve to Smile</p>
+    <h2 class="section-title gradient-text">Compliment Generator</h2>
+  </div>
+  <div class="compliment-box">
+    <div class="compliment-display" id="compliment-display">
+      <i class="fas fa-star compliment-icon"></i>
+      <p id="compliment-text">Click the button to receive your compliment ✨</p>
+    </div>
+    <button class="btn-primary" id="generate-compliment">
+      <span class="btn-text">Generate Smile 😊</span>
+      <span class="btn-glow"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  9. INTERACTIVE GIFT BOX
+════════════════════════════════════════════ -->
+<section id="gift-section" class="section">
+  <div class="section-header">
+    <p class="section-label">A Special Gift</p>
+    <h2 class="section-title gradient-text">Your Birthday Gift</h2>
+    <p class="section-desc">Click the box to unwrap your surprise!</p>
+  </div>
+  <div class="gift-wrapper" id="gift-wrapper">
+    <div class="gift-box" id="gift-box">
+      <div class="gift-lid" id="gift-lid">
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-bow"><div class="bow-left"></div><div class="bow-right"></div></div>
+      </div>
+      <div class="gift-base">
+        <div class="gift-ribbon-h"></div>
+      </div>
+    </div>
+    <div class="gift-reveal" id="gift-reveal">
+      <div class="gift-stars" id="gift-stars"></div>
+      <h3>🎁 Happy Birthday!</h3>
+      <p>The greatest gift I can give you is my friendship — always and forever. Here's to 21 years of you brightening this world! 🌟</p>
+    </div>
+  </div>
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+</section>
+
+<!-- ══════════════════════════════════════════
+  10. INTERACTIVE BIRTHDAY CAKE
+════════════════════════════════════════════ -->
+<section id="cake-section" class="section">
+  <div class="section-header">
+    <p class="section-label">Make a Wish</p>
+    <h2 class="section-title gradient-text">Blow the Candles!</h2>
+    <p class="section-desc">Click the cake to light the candles, then click again to blow them out 🎂</p>
+  </div>
+  <div class="cake-scene" id="cake-scene">
+    <div class="cake-wrapper" id="cake-wrapper">
+      <div class="candles-row" id="candles-row"></div>
+      <div class="cake-tier cake-top-tier"></div>
+      <div class="cake-tier cake-middle-tier"></div>
+      <div class="cake-tier cake-bottom-tier"></div>
+      <div class="cake-plate"></div>
+    </div>
+    <p class="cake-hint" id="cake-hint">🖱️ Click to light the candles!</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  11. BALLOON CELEBRATION
+════════════════════════════════════════════ -->
+<section id="balloons-section" class="section">
+  <div class="section-header">
+    <p class="section-label">Pop & Discover</p>
+    <h2 class="section-title gradient-text">Pop a Balloon!</h2>
+    <p class="section-desc">Each balloon holds a hidden surprise just for you 🎈</p>
+  </div>
+  <div class="balloons-container" id="balloons-container"></div>
+  <div class="balloon-popup" id="balloon-popup">
+    <div class="balloon-popup-content">
+      <p id="balloon-message"></p>
+      <button onclick="document.getElementById('balloon-popup').classList.remove('active')">✨ Close</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  12. MEMORY JAR
+════════════════════════════════════════════ -->
+<section id="memory-jar-section" class="section">
+  <div class="section-header">
+    <p class="section-label">Filled With Love</p>
+    <h2 class="section-title gradient-text">Memory Jar</h2>
+    <p class="section-desc">50 little memories, picked just for you. Click the jar to unfold one! 🫙</p>
+  </div>
+  <div class="jar-scene">
+    <div class="memory-jar" id="memory-jar">
+      <div class="jar-lid"></div>
+      <div class="jar-body">
+        <div class="jar-shine"></div>
+        <div class="jar-notes-preview">
+          <span>💌</span><span>💌</span><span>💌</span>
+        </div>
+      </div>
+    </div>
+    <div class="jar-note" id="jar-note">
+      <div class="jar-note-inner">
+        <p id="jar-note-text"></p>
+      </div>
+    </div>
+    <p class="jar-count">Notes remaining: <span id="jar-remaining">50</span></p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  14. FIREWORKS SECTION
+════════════════════════════════════════════ -->
+<section id="fireworks-section" class="section">
+  <canvas id="fireworks-canvas"></canvas>
+  <div class="fireworks-content">
+    <h2 class="fireworks-title gradient-text">🎆 Celebrate! 🎆</h2>
+    <p>The sky lights up just for you tonight</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  15. STAR CONSTELLATION
+════════════════════════════════════════════ -->
+<section id="constellation-section" class="section">
+  <div class="section-header">
+    <p class="section-label">Written in the Stars</p>
+    <h2 class="section-title gradient-text">Your Constellation</h2>
+  </div>
+  <canvas id="constellation-canvas"></canvas>
+  <div class="constellation-label" id="constellation-label">Tap stars to connect them</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  15.5 SECRET SCRATCH CARD
+════════════════════════════════════════════ -->
+<section id="scratch-section" class="section">
+  <div class="section-header">
+    <p class="section-label">A Secret For You</p>
+    <h2 class="section-title gradient-text">Scratch & Reveal</h2>
+    <p class="section-desc">Use your finger or mouse to scratch off the silver coating!</p>
+  </div>
+  <div class="scratch-container">
+    <!-- The hidden gift behind the canvas -->
+    <div class="scratch-gift">
+      <img src="assets/photos/photo2.jpg" alt="Secret Gift" class="scratch-image" />
+      <div class="scratch-message">
+        <h3>A Special Treat 💖</h3>
+        <p>I owe you a fancy dinner for your birthday! Just tell me when and where!</p>
+      </div>
+    </div>
+    <!-- The canvas that covers it -->
+    <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  16. FUTURE WISHES
+════════════════════════════════════════════ -->
+<section id="wishes-section" class="section">
+  <div class="section-header">
+    <p class="section-label">Looking Ahead</p>
+    <h2 class="section-title gradient-text">21 Wishes for You</h2>
+    <p class="section-desc">May every single one of these come true ✨</p>
+  </div>
+  <div class="wishes-grid" id="wishes-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  17. FINAL EMOTIONAL MESSAGE
+════════════════════════════════════════════ -->
+<section id="final-section" class="section">
+  <canvas id="final-stars"></canvas>
+  <div class="final-overlay"></div>
+  <div class="final-content">
+    <div class="final-photo-frame">
+      <img src="assets/photos/photo1.jpg" alt="Sneha" id="final-photo" />
+      <div class="final-photo-glow"></div>
+    </div>
+    <div class="final-text">
+      <p class="final-label">Forever & Always</p>
+      <h2 class="final-title gradient-text" id="final-title-anim">Happy 21st Birthday,<br/>Sneha 🌟</h2>
+      <p class="final-message">You are not just a year older — you are wiser, more beautiful, and more amazing than ever. Thank you for being the sunshine in my life. Here's to forever of adventures, laughter, and growing old together. I love you to the moon and back. 🌙✨</p>
+      <div class="final-buttons">
+        <button class="btn-primary" onclick="location.reload()">
+          <span class="btn-text">🔄 Replay Journey</span>
+          <span class="btn-glow"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="floating-hearts-container" id="final-hearts"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     GLOBAL NAVIGATION
+════════════════════════════════════════════ -->
+<button id="btn-back-dashboard" class="btn-primary hidden">
+  <i class="fas fa-arrow-left"></i> <span class="btn-text">Back to Surprises</span>
+  <span class="btn-glow"></span>
+</button>
+
+<!-- Cherry Blossom Container (global) -->
+<div id="cherry-blossom-container"></div>
+<!-- Fireflies Container -->
+<div id="fireflies-container"></div>
+<!-- Butterflies Container -->
+<div id="butterflies-container"></div>
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+<!-- Lenis Smooth Scroll -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<!-- Vanilla Tilt for 3D Cards -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+<!-- Local JS -->
+<script src="js/gallery.js"></script>
+<script src="js/scratch.js"></script>
+<script src="js/cake.js"></script>
+<script src="js/music.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
