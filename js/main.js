@@ -833,7 +833,16 @@ function biShowBalloon(idx) {
   if (!scene) return;
 
   // Hide photo overlay
-  if (photoOverlay) photoOverlay.classList.remove('show');
+  if (photoOverlay) {
+    photoOverlay.classList.remove('show');
+    // Preload next image after fade-out to prevent flashing the old image
+    setTimeout(() => {
+      const img = document.getElementById('bi-photo-img');
+      if (img && BALLOON_INTRO_PHOTOS[idx]) {
+        img.src = BALLOON_INTRO_PHOTOS[idx].src;
+      }
+    }, 400);
+  }
 
   // Update counter & progress
   if (counter) counter.textContent = `${idx + 1} / 21`;
