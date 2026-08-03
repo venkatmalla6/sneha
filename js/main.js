@@ -44,8 +44,8 @@ const TIMELINE_ITEMS = [
   },
   {
     year: '2026',
-    title: 'The Magnificent 21 🎉',
-    desc: 'Here you are — 21 and absolutely unstoppable. Wiser, stronger, more beautiful than ever. The world is yours.',
+    title: 'The Magnificent 22 🎉',
+    desc: 'Here you are — 22 and absolutely unstoppable. Wiser, stronger, more beautiful than ever. The world is yours.',
     img: 'assets/photos/photo29.jpg',
     side: 'right',
   },
@@ -73,6 +73,7 @@ const REASONS = [
   { icon: '🌊', text: 'You go with the flow beautifully — adaptable and resilient' },
   { icon: '💌', text: 'The way you express yourself is thoughtful, honest, and touching' },
   { icon: '🎂', text: 'And most of all — you are YOU, and that is more than enough ♡' },
+  { icon: '✨', text: 'You keep growing more amazing with every passing year!' },
 ];
 
 const COMPLIMENTS = [
@@ -107,7 +108,7 @@ const BALLOON_MESSAGES = [
   '🎵 Our playlist is a whole vibe and so are you.',
   '💖 You deserve every good thing the universe has to offer.',
   '🌈 Life is so much more colourful because of you.',
-  '🦋 May your 21st year be your most magical one yet.',
+  '🦋 May your 22nd year be your most magical one yet.',
   '🌸 You bloom so beautifully — inside and out.',
   '⭐ You were born to shine, and oh, how you do.',
   '💌 Every day I\'m grateful to have you in my corner.',
@@ -187,7 +188,8 @@ const WISHES = [
   { icon: '🎯', text: 'May every goal you set feel achievable and every milestone celebrated' },
   { icon: '🏡', text: 'May you always have a place — and people — to call home' },
   { icon: '⭐', text: 'May the universe conspire endlessly in your favour, as it should' },
-  { icon: '♾️', text: 'May your 21st year be the beginning of the most magical chapter yet' },
+  { icon: '♾️', text: 'May your 22nd year be the beginning of the most magical chapter yet' },
+  { icon: '💝', text: 'May you always find reasons to smile, even on the hardest days' },
 ];
 
 /* ════════════════════════════════════════════
@@ -201,7 +203,7 @@ function initTypewriter() {
     'The one who makes every moment magical ✨',
     'The sunshine in everyone\'s life 🌟',
     'My favourite person in the whole world 💖',
-    'Twenty-one years of absolute wonder 🎉',
+    'Twenty-two years of absolute wonder 🎉',
   ];
 
   let phraseIdx = 0;
@@ -239,7 +241,7 @@ function initHeroPhotoBg() {
   const bg = document.getElementById('hero-photo-bg');
   if (!bg) return;
 
-  const heroPhotos = ['assets/21.jpg', 'assets/20.jpg', 'assets/8.jpg', 'assets/7.jpg'];
+  const heroPhotos = ['assets/21.jpg', 'assets/20.jpg', 'assets/8.jpg', 'assets/7.jpg', 'assets/photos/photo22.jpg'];
   let idx = 0;
 
   function setPhoto(i) {
@@ -297,21 +299,27 @@ function initLetter() {
   const letterBody  = document.getElementById('letter-body');
 
   const letterText = `
-    <p>I've been thinking about what to write to you for days now, because how do you put into words what someone means to you when words just don't seem enough?</p>
+    <p>Happy 22nd Birthday to the person who has been one of the most beautiful parts of my life. ❤️</p>
     <br/>
-    <p>You are turning 21 today. Twenty-one whole years of you existing on this planet — and I want you to know that the world is genuinely a better place because you're in it.</p>
+    <p>You are more than just my best friend—you are someone who has always been there through my happiest moments and my toughest days. Your kindness, your laughter, your support, and the way you genuinely care about the people around you make you truly special.</p>
     <br/>
-    <p>I've watched you grow, laugh, cry, struggle, rise, shine. I've seen your worst days and your most radiant ones. And in every single version of you, I've found something to admire.</p>
+    <p>I may not always express it, but I'm incredibly grateful to have you in my life. Thank you for believing in me, listening to me when I needed someone, making me smile during difficult times, and creating countless memories that I'll always cherish.</p>
     <br/>
-    <p>You have this rare, beautiful ability to make everyone around you feel like they matter. You listen. You show up. You care in a way that most people only dream of.</p>
+    <p>As you celebrate your <strong>22nd birthday</strong>, I wish you endless happiness, good health, success, peace, and the courage to chase every dream in your heart. May this new chapter of your life bring you beautiful opportunities, unforgettable adventures, and countless reasons to smile.</p>
     <br/>
-    <p>So here's what I need you to know on this milestone day: You are enough. You are more than enough. The dreams you carry in your heart deserve to come true. The love you give so freely — you deserve that returned to you tenfold.</p>
+    <p>I also want you to know something from the bottom of my heart: no matter where life takes us, no matter how busy we become, or even if someday our paths take us in different directions, I'll always be wishing the very best for you. Whether you're beside me or miles away, you'll always have someone who genuinely cares about your happiness.</p>
     <br/>
-    <p>As you step into 21, I hope you walk with your head held high, knowing exactly how extraordinary you are. I hope you chase every dream relentlessly. I hope you love deeply, laugh loudly, and live boldly.</p>
+    <p>Whenever life becomes difficult, remember that you don't have to face everything alone. If you ever need someone to listen, someone to support you, someone to encourage you, or simply someone to remind you that everything will be okay, I'll always do my best to be there for you. Your happiness will always matter to me.</p>
     <br/>
-    <p>Thank you for being you. Thank you for choosing this friendship. Thank you for every memory we've built together and every one still waiting for us.</p>
+    <p>Thank you for being such an amazing person and such a wonderful friend. Meeting you has been one of the greatest gifts life has given me, and I'm truly grateful for every memory we've shared together.</p>
     <br/>
-    <p>Here's to forever, Sneha. Happy 21st. 🌟</p>
+    <p>Happy Birthday once again! 🎉🎂💖</p>
+    <br/>
+    <p>May your smile never fade, may your heart always be filled with peace, and may every dream you hold close become a beautiful reality. Keep shining, keep believing in yourself, and never stop being the incredible person you are.</p>
+    <br/>
+    <p>Here's to another year of laughter, growth, unforgettable memories, and endless happiness.</p>
+    <br/>
+    <p><strong>Happy 22nd Birthday! ❤️✨</strong></p>
   `;
 
   if (letterBody) letterBody.innerHTML = letterText;
@@ -327,7 +335,7 @@ function initLetter() {
 }
 
 /* ════════════════════════════════════════════
-   21 REASONS
+   22 REASONS
    ════════════════════════════════════════════ */
 function initReasons() {
   const grid = document.getElementById('reasons-grid');
@@ -618,7 +626,7 @@ function initMemoryJar() {
 }
 
 /* ════════════════════════════════════════════
-   21 WISHES
+   22 WISHES
    ════════════════════════════════════════════ */
 function initWishes() {
   const grid = document.getElementById('wishes-grid');
@@ -696,7 +704,7 @@ function initFinalSection() {
 }
 
 /* ════════════════════════════════════════════
-   21 BALLOON INTRO SEQUENCE
+   22 BALLOON INTRO SEQUENCE
    ════════════════════════════════════════════ */
 const BALLOON_INTRO_PHOTOS = [
   { src: 'assets/1.jpg',   caption: '✨ Memory #1 — Always & Forever' },
@@ -720,13 +728,14 @@ const BALLOON_INTRO_PHOTOS = [
   { src: 'assets/19.jpg',  caption: '🌺 Memory #19 — Absolutely Stunning' },
   { src: 'assets/20.jpg',  caption: '🎉 Memory #20 — Every Day an Adventure' },
   { src: 'assets/21.jpg',  caption: '🌟 Memory #21 — The One Who Makes Life Magic ♡' },
+  { src: 'assets/photos/photo22.jpg',  caption: '✨ Memory #22 — Cheers to 22 Years!' },
 ];
 
 const BI_BALLOON_COLORS = [
   '#FF4F87','#C4B5FD','#FFD700','#F9A8D4','#60A5FA',
   '#34D399','#FB923C','#A78BFA','#F472B6','#38BDF8',
   '#4ADE80','#FBBF24','#E879F9','#67E8F9','#FCA5A5',
-  '#86EFAC','#FDE68A','#C4B5FD','#FF4F87','#60A5FA','#FFD700'
+  '#86EFAC','#FDE68A','#C4B5FD','#FF4F87','#60A5FA','#FFD700','#F472B6'
 ];
 
 let biCurrentIdx = 0;
@@ -845,8 +854,8 @@ function biShowBalloon(idx) {
   }
 
   // Update counter & progress
-  if (counter) counter.textContent = `${idx + 1} / 21`;
-  if (progressFill) progressFill.style.width = `${(idx / 21) * 100}%`;
+  if (counter) counter.textContent = `${idx + 1} / 22`;
+  if (progressFill) progressFill.style.width = `${(idx / 22) * 100}%`;
 
   // Clear scene with a quick fade
   scene.style.opacity = '0';
@@ -923,7 +932,7 @@ function biRevealPhoto(idx) {
   img.src = data.src;
   if (caption) caption.textContent = data.caption;
   if (nextLabel) {
-    nextLabel.textContent = idx < 20 ? `Next Balloon 🎈` : '🎉 Celebrate!';
+    nextLabel.textContent = idx < 21 ? `Next Balloon 🎈` : '🎉 Celebrate!';
   }
 
   // Re-animate photo card
@@ -942,7 +951,7 @@ function biRevealPhoto(idx) {
 
 function biHandleNext() {
   biCurrentIdx++;
-  if (biCurrentIdx >= 21) {
+  if (biCurrentIdx >= 22) {
     biShowCelebration();
   } else {
     biShowBalloon(biCurrentIdx);
@@ -987,8 +996,8 @@ function biShowCelebration() {
   const cel = document.createElement('div');
   cel.className = 'bi-celebration';
   cel.innerHTML = `
-    <h1>🎉 Happy 21st Birthday! 🎂</h1>
-    <p>You popped all 21 balloons and relived 21 beautiful memories.<br/>Now step into your magical surprise, Sneha! 🌟</p>
+    <h1>🎉 Happy 22nd Birthday! 🎂</h1>
+    <p>You popped all 22 balloons and relived 22 beautiful memories.<br/>Now step into your magical surprise, Sneha! 🌟</p>
     <button class="bi-enter-btn" id="bi-enter-main">Enter Your Surprise ✨</button>
   `;
   intro.appendChild(cel);

@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (clicksToBlow <= 0) {
         // Blow out
         flames.forEach(f => f.classList.remove('lit'));
-        cakeHint.textContent = '🎉 Happy 21st Birthday! 🎉';
+        cakeHint.textContent = '🎉 Happy 22nd Birthday! 🎉';
         state = 2;
         
         // Trigger confetti and dark mode
